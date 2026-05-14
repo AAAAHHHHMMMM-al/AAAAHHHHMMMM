@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Edgar Segura | CS Portfolio</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: #f2f2f2;
+    color: #1a1a1a;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    background: #1a1a1a;
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 52px;
+  }
+  .nav-name { color: #ccc; font-family: Arial, sans-serif; font-size: .85rem; }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+  .nav-links a { color: #aaa; font-family: Arial, sans-serif; font-size: .8rem; text-decoration: none; }
+  .nav-links a:hover { color: #fff; }
+
+  .ham { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .ham span { width: 20px; height: 2px; background: #aaa; }
+  .mob { display: none; background: #222; flex-direction: column; gap: 1rem; padding: 1.2rem 2rem; }
+  .mob.open { display: flex; }
+  .mob a { color: #aaa; font-family: Arial, sans-serif; font-size: .85rem; text-decoration: none; }
+
+  .page { max-width: 860px; margin: 0 auto; padding: 50px 2rem; }
+
+  h1 { font-size: 2rem; margin-bottom: .3rem; }
+  h2 { font-size: 1.4rem; border-bottom: 1px solid #ccc; padding-bottom: .4rem; margin-bottom: 1.2rem; }
+  h3 { font-size: 1.05rem; margin-bottom: .4rem; }
+  h4 { font-size: .9rem; font-family: Arial, sans-serif; color: #555; text-transform: uppercase; letter-spacing: .05em; margin-bottom: .4rem; }
+
+  section { padding: 50px 0; border-bottom: 1px solid #ccc; }
+  section:last-child { border-bottom: none; }
+
+  p { margin-bottom: .9rem; color: #222; }
+  ul { padding-left: 1.4rem; margin-bottom: .9rem; }
+  ul li { margin-bottom: .25rem; color: #222; }
+
+  .label { font-family: Arial, sans-serif; font-size: .75rem; color: #888; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .5rem; display: block; }
+
+  #hero { padding: 50px 0 40px; border-bottom: 1px solid #ccc; }
+  .hero-sub { font-family: Arial, sans-serif; font-size: .9rem; color: #555; margin-bottom: 1.2rem; }
+  .hero-desc { max-width: 560px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .two-col-wide { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; }
+
+  .info-table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; font-family: Arial, sans-serif; font-size: .85rem; }
+  .info-table td { padding: .45rem .5rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+  .info-table td:first-child { color: #888; width: 110px; }
+
+  .concept { background: #e8e8e8; padding: .9rem 1rem; margin-bottom: .5rem; }
+  .concept h4 { color: #333; margin-bottom: .25rem; }
+  .concept p { color: #555; font-size: .85rem; margin: 0; }
+
+  .ref-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .5rem; }
+  .ref-box { background: #e8e8e8; padding: .9rem 1rem; }
+  .ref-box h4 { color: #333; margin-bottom: .25rem; }
+  .ref-box p { font-size: .85rem; color: #555; margin: 0; }
+
+  .proj-label { font-family: Arial, sans-serif; font-size: .75rem; color: #888; text-transform: uppercase; letter-spacing: .08em; }
+  .proj-title { font-size: 1.4rem; border-bottom: 1px solid #ccc; padding-bottom: .4rem; margin-bottom: 1rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.5rem; }
+  .tag { font-family: Arial, sans-serif; font-size: .72rem; padding: .2rem .65rem; border: 1px solid #bbb; color: #555; background: #e8e8e8; }
+
+  .mockup { border: 1px solid #bbb; margin-bottom: 1.8rem; background: #fff; overflow: hidden; }
+  .mockup-bar { background: #e0e0e0; padding: .4rem .8rem; display: flex; align-items: center; gap: .4rem; border-bottom: 1px solid #bbb; font-family: Arial, sans-serif; font-size: .72rem; color: #888; }
+  .mockup-dot { width: 9px; height: 9px; border-radius: 50%; background: #bbb; }
+
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #ccc; margin-bottom: 1px; }
+  .card { background: #e8e8e8; padding: 1.1rem 1.2rem; }
+  .card h4 { color: #444; }
+  .card p, .card li { font-size: .85rem; color: #333; }
+  .card ul { padding-left: 1.2rem; }
+  .card-full { background: #e8e8e8; padding: 1.1rem 1.2rem; margin-bottom: 1px; }
+  .card-full h4 { color: #444; }
+  .card-full p { font-size: .85rem; color: #333; margin: 0; }
+
+  .code-block { border: 1px solid #bbb; margin: 1.2rem 0; overflow: hidden; }
+  .code-bar { background: #e0e0e0; padding: .4rem .8rem; border-bottom: 1px solid #bbb; display: flex; align-items: center; gap: .4rem; }
+  .code-bar .dot { width: 9px; height: 9px; border-radius: 50%; background: #bbb; }
+  .code-bar .fname { font-family: Arial, sans-serif; font-size: .7rem; color: #888; margin-left: auto; }
+  pre { background: #fff; padding: 1.1rem 1.3rem; overflow-x: auto; font-family: 'Courier New', monospace; font-size: .78rem; line-height: 1.7; color: #333; }
+  .kw { color: #111; font-weight: bold; }
+  .cm { color: #999; font-style: italic; }
+  .str { color: #555; }
+  .fn { color: #222; font-weight: bold; }
+  .num { color: #444; }
+
+  .resume-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .rg h3 { font-size: .95rem; border-bottom: 1px solid #ccc; padding-bottom: .35rem; margin-bottom: 1rem; font-family: Arial, sans-serif; }
+  .ri { margin-bottom: 1.2rem; }
+  .ri-title { font-weight: bold; font-size: .9rem; }
+  .ri-sub { font-family: Arial, sans-serif; font-size: .75rem; color: #888; margin-bottom: .25rem; }
+  .ri p { font-size: .85rem; margin: 0; }
+  .skills-wrap { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .skill { font-family: Arial, sans-serif; font-size: .75rem; padding: .25rem .75rem; border: 1px solid #bbb; color: #444; background: #e8e8e8; }
+  .skill.hi { border-color: #888; background: #ddd; color: #111; }
+
+  footer { text-align: center; padding: 2rem; font-family: Arial, sans-serif; font-size: .8rem; color: #888; }
+
+  @media(max-width:650px) {
+    .nav-links { display: none; }
+    .ham { display: flex; }
+    .two-col, .two-col-wide, .card-grid, .resume-grid, .ref-row { grid-template-columns: 1fr; }
+    .card-grid { gap: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Edgar Segura</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#p1">Project I</a></li>
+    <li><a href="#p2">Project II</a></li>
+    <li><a href="#p3">Project III</a></li>
+    <li><a href="#resume">Resume</a></li>
+  </ul>
+  <div class="ham" onclick="document.getElementById('mob').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mob" id="mob">
+  <a href="#about"  onclick="this.closest('.mob').classList.remove('open')">About</a>
+  <a href="#p1"     onclick="this.closest('.mob').classList.remove('open')">Project I</a>
+  <a href="#p2"     onclick="this.closest('.mob').classList.remove('open')">Project II</a>
+  <a href="#p3"     onclick="this.closest('.mob').classList.remove('open')">Project III</a>
+  <a href="#resume" onclick="this.closest('.mob').classList.remove('open')">Resume</a>
+</div>
+
+<div class="page">
+
+  <!-- HERO -->
+  <section id="hero">
+    <span class="label">CS1 · 10th Grade · 2024-25</span>
+    <h1>Edgar Segura</h1>
+    <p class="hero-sub">Computer Science 1</p>
+    <p class="hero-desc">I'm a 10th grader who got into coding because of my parents and ended up really enjoying it. This portfolio shows what I worked on this year in CS1.</p>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="two-col-wide">
+      <div>
+        <p>My name is Edgar and I'm in 10th grade taking Computer Science 1. I got interested in CS because both of my parents work in tech and I always thought what they did was really cool. I figured I'd give it a try and it turned out I actually like it a lot.</p>
+        <p>Outside of school I play in the band and spend a good amount of time gaming. I think gaming is part of why I got so into CS this year. It made me want to understand how games actually work, which is why I made an RPG as one of my main projects.</p>
+        <p>Next year I'm planning to take IB Computer Science. I'm looking forward to it and eventually I'd like to work in software like my parents do.</p>
+
+        <table class="info-table">
+          <tr><td>Grade</td><td>10th</td></tr>
+          <tr><td>Course</td><td>Computer Science 1</td></tr>
+          <tr><td>Tools</td><td>Java, JGrasp</td></tr>
+          <tr><td>Next</td><td>IB Computer Science</td></tr>
+          <tr><td>Hobbies</td><td>Gaming, Band, Coding</td></tr>
+        </table>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:.8rem">3 Key Concepts I Learned</h3>
+        <div class="concept">
+          <h4>Object-Oriented Programming</h4>
+          <p>This is basically organizing your code into classes so everything has its own job. In my RPG I had separate classes for the game logic, enemies, NPCs, and quests instead of putting everything in one place.</p>
+        </div>
+        <div class="concept">
+          <h4>Data Structures &amp; Algorithms</h4>
+          <p>I learned how to use parallel arrays and ArrayLists to store data, and how to sort and search through it. In the book manager project I had to write my own sort and two different kinds of search from scratch.</p>
+        </div>
+        <div class="concept">
+          <h4>Event-Driven Programming</h4>
+          <p>This is when your program responds to things the user does, like clicking a button or pressing a key. I used this a lot in Java Swing to make my programs actually interactive.</p>
+        </div>
+
+        <h3 style="margin-top:1.5rem;margin-bottom:.6rem">Reflections</h3>
+        <div class="ref-row">
+          <div class="ref-box">
+            <h4>What Was Hard</h4>
+            <p>Honestly the hardest part was realizing I couldn't always build everything I planned. The RPG especially had a lot of ideas that I just ran out of time for.</p>
+          </div>
+          <div class="ref-box">
+            <h4>What Was Rewarding</h4>
+            <p>Getting things to actually work the way I wanted. Especially the battle system in the RPG , when it finally worked it felt really good.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT 1 -->
+  <section id="p1">
+    <span class="proj-label">Project I</span>
+    <h2 class="proj-title">Telescope Night Sky</h2>
+    <div class="tags">
+      <span class="tag">Java</span>
+      <span class="tag">JGrasp</span>
+      <span class="tag">Graphics</span>
+      <span class="tag">User Input</span>
+    </div>
+
+    <div class="mockup">
+      <div class="mockup-bar">
+        <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
+        <span>TelescopeScene.java , Output Window</span>
+      </div>
+      <div style="background:#0d0d0d;width:100%;aspect-ratio:16/7;position:relative;overflow:hidden">
+        <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 700 270" xmlns="http://www.w3.org/2000/svg">
+          <rect width="700" height="270" fill="#0d0d0d"/>
+          <ellipse cx="350" cy="320" rx="400" ry="110" fill="#141414"/>
+          <circle cx="55"  cy="28"  r="1.5" fill="#ccc" opacity=".8"/>
+          <circle cx="130" cy="55"  r="1"   fill="#aaa" opacity=".65"/>
+          <circle cx="215" cy="18"  r="2"   fill="#e8e8e8" opacity=".9"/>
+          <circle cx="325" cy="42"  r="1.5" fill="#bbb" opacity=".75"/>
+          <circle cx="420" cy="25"  r="1"   fill="#999" opacity=".6"/>
+          <circle cx="508" cy="50"  r="2"   fill="#d4d4d4" opacity=".8"/>
+          <circle cx="575" cy="28"  r="1"   fill="#bbb" opacity=".7"/>
+          <circle cx="85"  cy="90"  r="1"   fill="#aaa" opacity=".6"/>
+          <circle cx="168" cy="110" r="1.5" fill="#ccc" opacity=".8"/>
+          <circle cx="268" cy="80"  r="1"   fill="#bbb" opacity=".65"/>
+          <circle cx="465" cy="90"  r="1.5" fill="#d4d4d4" opacity=".8"/>
+          <circle cx="550" cy="100" r="1"   fill="#aaa" opacity=".6"/>
+          <circle cx="637" cy="66"  r="1.5" fill="#bbb" opacity=".7"/>
+          <circle cx="388" cy="64" r="3.5" fill="#ffffff"/>
+          <line x1="388" y1="64" x2="342" y2="46" stroke="#ffffff" stroke-width="1.5" opacity=".4"/>
+          <line x1="388" y1="64" x2="335" y2="43" stroke="#ffffff" stroke-width=".6" opacity=".2"/>
+          <rect x="342" y="192" width="7" height="72" fill="#2a2a2a" rx="2"/>
+          <rect x="328" y="262" width="36" height="5" fill="#222" rx="2"/>
+          <rect x="295" y="183" width="70" height="13" fill="#333" rx="5" transform="rotate(-18 342 189)"/>
+          <rect x="358" y="173" width="10" height="8" fill="#222" rx="2" transform="rotate(-18 342 189)"/>
+          <text x="350" y="268" text-anchor="middle" font-family="monospace" font-size="9" fill="#444" letter-spacing="2">ENTER STAR COLOR  →  "white"</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h4>Purpose</h4>
+        <p>This program draws a night sky scene with a telescope on a hill and a bunch of stars. The user can type in a color and the stars will change to that color.</p>
+      </div>
+      <div class="card">
+        <h4>Functionality</h4>
+        <ul>
+          <li>Draws a hill, telescope, and a sky full of stars</li>
+          <li>Asks the user what color they want the stars</li>
+          <li>Changes all the stars to that color</li>
+          <li>One of the stars has a comet effect on it</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>My Role</h4>
+        <p>I did this one completely on my own. I designed the whole scene and wrote all the code , the telescope, the hill, the stars, and the part that asks the user for a color.</p>
+      </div>
+      <div class="card">
+        <h4>Why I Made It</h4>
+        <p>It was a graphics assignment and I wanted to do something that looked cool. I picked a telescope because I thought it fit the night sky theme pretty well.</p>
+      </div>
+    </div>
+    <div class="card-full">
+      <h4>Challenge I Overcame</h4>
+      <p>Originally I wanted the comet to only show up on one specific star depending on what color the user picked, but I couldn't figure out how to do that without breaking everything else. So I just let the color apply to all the stars instead. It wasn't exactly what I planned but it still worked and looked fine.</p>
+    </div>
+
+    <div class="code-block">
+      <div class="code-bar">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        <span class="fname">TelescopeScene.java , color input snippet</span>
+      </div>
+      <pre><span class="cm">// Ask the user for a color, then draw all the stars in that color</span>
+<span class="kw">String</span> colorInput = JOptionPane.showInputDialog(
+    <span class="str">"What color would you like the stars?"</span>);
+
+<span class="kw">Color</span> starColor;
+<span class="kw">if</span> (colorInput.equalsIgnoreCase(<span class="str">"yellow"</span>)) {
+    starColor = Color.YELLOW;
+} <span class="kw">else if</span> (colorInput.equalsIgnoreCase(<span class="str">"blue"</span>)) {
+    starColor = Color.CYAN;
+} <span class="kw">else</span> {
+    starColor = Color.WHITE;
+}
+
+g.setColor(starColor);
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; starX.length; i++) {
+    g.fillOval(starX[i], starY[i], <span class="num">6</span>, <span class="num">6</span>);
+}</pre>
+    </div>
+
+    <div class="card-grid" style="margin-top:1px">
+      <div class="card">
+        <h4>What I Learned</h4>
+        <ul>
+          <li>How to draw shapes using the Graphics class</li>
+          <li>How to get input from the user with JOptionPane</li>
+          <li>Using if/else statements based on what the user types</li>
+          <li>Sometimes you have to simplify what you planned</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>If I Did It Again</h4>
+        <ul>
+          <li>Actually figure out the single-star comet idea</li>
+          <li>Try to animate the comet moving across the sky</li>
+          <li>Let the user choose how many stars appear</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT 2 -->
+  <section id="p2">
+    <span class="proj-label">Project II</span>
+    <h2 class="proj-title">Open World RPG</h2>
+    <div class="tags">
+      <span class="tag">Java</span>
+      <span class="tag">Java Swing</span>
+      <span class="tag">JGrasp</span>
+      <span class="tag">OOP</span>
+      <span class="tag">Game Dev</span>
+    </div>
+
+    <div class="mockup">
+      <div class="mockup-bar">
+        <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
+        <span>gamethingy , 1920×1080</span>
+      </div>
+      <div style="background:#0d0d0d;width:100%;aspect-ratio:16/7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1.5rem;overflow:hidden">
+        <div style="display:flex;gap:2rem;align-items:center;flex-wrap:wrap;justify-content:center;font-family:monospace;font-size:.68rem;color:#555">
+          <span>Maxwell · Lv.1 · Village</span>
+          <div>
+            <div style="font-size:.58rem;color:#444;margin-bottom:3px">HP</div>
+            <div style="background:#222;height:7px;width:110px;overflow:hidden"><div style="background:#888;width:75%;height:100%"></div></div>
+          </div>
+          <div>
+            <div style="font-size:.58rem;color:#444;margin-bottom:3px">MP</div>
+            <div style="background:#222;height:7px;width:110px;overflow:hidden"><div style="background:#555;width:60%;height:100%"></div></div>
+          </div>
+          <span>Gold: 50</span>
+        </div>
+        <svg viewBox="0 0 500 155" style="width:min(500px,90%)" xmlns="http://www.w3.org/2000/svg">
+          <rect width="500" height="155" fill="#0d0d0d"/>
+          <text x="250" y="18" text-anchor="middle" font-family="monospace" font-size="10" fill="#333" letter-spacing="5">, BATTLE ,</text>
+          <circle cx="105" cy="58" r="15" fill="#1e1e1e" stroke="#333" stroke-width="1"/>
+          <rect x="88" y="73" width="34" height="26" rx="3" fill="#1a1a1a" stroke="#2a2a2a" stroke-width="1"/>
+          <rect x="92" y="99" width="9" height="18" rx="2" fill="#111"/>
+          <rect x="112" y="99" width="9" height="18" rx="2" fill="#111"/>
+          <line x1="122" y1="70" x2="140" y2="50" stroke="#666" stroke-width="2"/>
+          <rect x="137" y="46" width="4" height="9" fill="#555" rx="1"/>
+          <text x="105" y="132" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#444">Maxwell</text>
+          <circle cx="395" cy="58" r="17" fill="#1a1a1a" stroke="#2a2a2a" stroke-width="1"/>
+          <circle cx="388" cy="54" r="3.5" fill="#222" stroke="#333" stroke-width="1"/>
+          <circle cx="402" cy="54" r="3.5" fill="#222" stroke="#333" stroke-width="1"/>
+          <rect x="376" y="75" width="38" height="25" rx="3" fill="#141414" stroke="#222" stroke-width="1"/>
+          <rect x="379" y="100" width="11" height="18" rx="2" fill="#111"/>
+          <rect x="400" y="100" width="11" height="18" rx="2" fill="#111"/>
+          <text x="395" y="132" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#444">Goblin</text>
+          <rect x="140" y="56" width="215" height="52" rx="2" fill="#111" stroke="#1e1e1e" stroke-width="1"/>
+          <text x="247" y="73" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#555">You attacked Goblin for 27 damage!</text>
+          <text x="247" y="87" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#3d3d3d">Goblin attacked for 8!</text>
+          <text x="247" y="101" text-anchor="middle" font-family="monospace" font-size="6.5" fill="#2a2a2a">[ Attack ]  [ Spell ]  [ Defend ]  [ Potion ]</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h4>Purpose</h4>
+        <p>This is an RPG game that opens in its own window. You can walk around different areas, fight enemies, talk to NPCs, mine stuff, craft weapons, and do quests.</p>
+      </div>
+      <div class="card">
+        <h4>Functionality</h4>
+        <ul>
+          <li>5 areas to explore: Village, Forest, Mountain, Dungeon, Mineshaft</li>
+          <li>Turn based combat with attack, spells, defending, and potions</li>
+          <li>Leveling up, earning EXP and gold, getting loot</li>
+          <li>Mining system where ore has durability and random yield</li>
+          <li>Crafting things like a Steel Sword or Dragon Armor</li>
+          <li>NPC conversations and quests</li>
+          <li>Mana that slowly refills over time</li>
+          <li>Different graphics drawn for each location</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>My Role</h4>
+        <p>I worked on this with my partner Sergio. I did most of the actual game logic , the combat system, leveling, mining, crafting, and how enemies and NPCs work. I also helped with the GUI and drawing the scenes for each location.</p>
+      </div>
+      <div class="card">
+        <h4>Why I Made It</h4>
+        <p>There's a game I really like and I wanted to try making something similar. I thought it would be a good way to actually get invested in the project instead of just doing it to turn it in.</p>
+      </div>
+    </div>
+    <div class="card-full">
+      <h4>Challenge I Overcame</h4>
+      <p>I had way too many ideas going into this project. I wanted more locations, a shop, a full save system, more quests , basically a complete game. But we started running out of time and had to cut a lot of it. It was kind of frustrating but I learned that you have to focus on what actually matters first and leave the extra stuff for later if there's time.</p>
+    </div>
+
+    <div class="code-block">
+      <div class="code-bar">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        <span class="fname">OpenWorldRPG.java , combat system snippet</span>
+      </div>
+      <pre><span class="cm">// Handles what happens when the player attacks</span>
+<span class="kw">public</span> String <span class="fn">attack</span>() {
+    <span class="kw">if</span> (!inBattle || currentEnemy == <span class="kw">null</span>) <span class="kw">return</span> <span class="str">"No enemy!"</span>;
+
+    <span class="kw">int</span> damage = weaponDamage + <span class="kw">new</span> Random().nextInt(<span class="num">20</span>);
+    currentEnemy.takeDamage(damage);
+    String result = <span class="str">"You attacked "</span> + currentEnemy.getName()
+                  + <span class="str">" for "</span> + damage + <span class="str">" damage!\n"</span>;
+
+    <span class="kw">if</span> (currentEnemy.getHealth() &lt;= <span class="num">0</span>) {
+        result += <span class="str">"VICTORY!\n"</span>;
+        result += rewardVictory(currentEnemy);
+        inBattle = <span class="kw">false</span>;
+        <span class="kw">return</span> result;
+    }
+    <span class="cm">// Enemy hits back, armor reduces the damage taken</span>
+    <span class="kw">int</span> enemyDmg = Math.max(<span class="num">2</span>, currentEnemy.getDamage() - armorDefense);
+    takeDamage(enemyDmg);
+    result += currentEnemy.getName() + <span class="str">" attacked for "</span> + enemyDmg + <span class="str">"!\n"</span>;
+    <span class="kw">return</span> result;
+}</pre>
+    </div>
+
+    <div class="card-grid" style="margin-top:1px">
+      <div class="card">
+        <h4>What I Learned</h4>
+        <ul>
+          <li>How to split a big program into separate classes</li>
+          <li>Building a real GUI with Java Swing</li>
+          <li>Drawing graphics with Java2D</li>
+          <li>Using random numbers to make the game feel less predictable</li>
+          <li>Not biting off more than you can chew</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>If I Did It Again</h4>
+        <ul>
+          <li>Add a save/load system so progress isn't lost</li>
+          <li>Actually build the shop I had planned</li>
+          <li>Add sound effects</li>
+          <li>Finish all the quests and give the game a proper ending</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT 3 -->
+  <section id="p3">
+    <span class="proj-label">Project III</span>
+    <h2 class="proj-title">Book Collection Manager</h2>
+    <div class="tags">
+      <span class="tag">Java</span>
+      <span class="tag">Java Swing</span>
+      <span class="tag">File I/O</span>
+      <span class="tag">Algorithms</span>
+      <span class="tag">JGrasp</span>
+      <span class="tag">Pair Project</span>
+    </div>
+
+    <div class="mockup">
+      <div class="mockup-bar">
+        <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
+        <span>Book Collection Manager , 1100×720</span>
+      </div>
+      <div style="background:#fff;padding:1.3rem;font-family:'Courier New',monospace;font-size:.73rem">
+        <div style="display:grid;grid-template-columns:2.2fr 1.5fr 70px 55px;gap:.4rem;padding-bottom:.5rem;border-bottom:1px solid #ccc;margin-bottom:.5rem;font-weight:bold;color:#333">
+          <span>TITLE</span><span>AUTHOR</span><span>YEAR</span><span>RTG</span>
+        </div>
+        <div style="display:grid;grid-template-columns:2.2fr 1.5fr 70px 55px;gap:.4rem;row-gap:.5rem;color:#444">
+          <span>The Pragmatic Programmer</span><span style="color:#888">Hunt &amp; Thomas</span><span style="color:#aaa">1999</span><span>4.8</span>
+          <span style="background:#f0f0f0;padding:.1rem .3rem">Clean Code</span><span style="color:#888;background:#f0f0f0;padding:.1rem .3rem">Robert C. Martin</span><span style="color:#aaa;background:#f0f0f0;padding:.1rem .3rem">2008</span><span style="background:#f0f0f0;padding:.1rem .3rem">4.6</span>
+          <span>Design Patterns</span><span style="color:#888">Gang of Four</span><span style="color:#aaa">1994</span><span>4.5</span>
+          <span>Refactoring</span><span style="color:#888">Martin Fowler</span><span style="color:#aaa">1999</span><span>4.4</span>
+        </div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;padding-top:.8rem;border-top:1px solid #ddd">
+          <div style="border:1px solid #999;padding:.2rem .7rem;font-size:.65rem;color:#333">ADD</div>
+          <div style="border:1px solid #ccc;padding:.2rem .7rem;font-size:.65rem;color:#888">SORT ↑</div>
+          <div style="border:1px solid #ccc;padding:.2rem .7rem;font-size:.65rem;color:#888">DELETE</div>
+          <div style="border:1px solid #ccc;padding:.2rem .7rem;font-size:.65rem;color:#888">SEARCH</div>
+          <div style="border:1px solid #ccc;padding:.2rem .7rem;font-size:.65rem;color:#888">BINARY SEARCH</div>
+          <div style="margin-left:auto;color:#aaa;font-size:.65rem;align-self:center">5 books · saved</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h4>Purpose</h4>
+        <p>This program lets you keep track of books you've read. You can save up to 50 books with their title, author, year, and a rating from 0 to 5, and it saves everything to a file so you don't lose it.</p>
+      </div>
+      <div class="card">
+        <h4>Functionality</h4>
+        <ul>
+          <li>Add, edit, and delete books</li>
+          <li>Sort by title, author, year, or rating</li>
+          <li>Search for a book by any field</li>
+          <li>Binary search for faster lookups on sorted data</li>
+          <li>Saves your library to a file and loads it back</li>
+          <li>Highlights the selected row and shows status messages</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>My Role</h4>
+        <p>I wrote about 60% of the code. My partner came up with the idea and designed how it should look and work, and I mostly just built it out. I'm not super creative so it worked out well that they handled that part.</p>
+      </div>
+      <div class="card">
+        <h4>Why I Made It</h4>
+        <p>My partner wanted to make something that people could actually use in real life instead of just a school project. I thought that was a good idea and went with it.</p>
+      </div>
+    </div>
+    <div class="card-full">
+      <h4>How It Went</h4>
+      <p>This one went pretty smoothly honestly. We stayed on top of it and didn't leave everything to the last minute like some projects. Since my partner already had a clear plan I just focused on writing the code, which made things a lot easier. I think it ended up being the most finished and polished thing I made all year.</p>
+    </div>
+
+    <div class="code-block">
+      <div class="code-bar">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        <span class="fname">inventorycollectionhandler.java - sort &amp; search</span>
+      </div>
+      <pre><span class="cm">// Sorts the book list by title using selection sort</span>
+<span class="kw">private void</span> <span class="fn">sortByTitle</span>(<span class="kw">boolean</span> ascending) {
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; count - <span class="num">1</span>; i++) {
+        <span class="kw">int</span> target = i;
+        <span class="kw">for</span> (<span class="kw">int</span> j = i + <span class="num">1</span>; j &lt; count; j++) {
+            <span class="kw">int</span> cmp = titles[j].compareToIgnoreCase(titles[target]);
+            <span class="kw">if</span> (ascending ? cmp &lt; <span class="num">0</span> : cmp &gt; <span class="num">0</span>) target = j;
+        }
+        <span class="kw">if</span> (target != i) swap(i, target); <span class="cm">// swaps all 4 arrays to keep them lined up</span>
+    }
+}
+
+<span class="cm">// Binary search - only works if the list is sorted first</span>
+<span class="kw">private int</span> <span class="fn">binarySearchTitle</span>(String query) {
+    <span class="kw">int</span> lo = <span class="num">0</span>, hi = count - <span class="num">1</span>;
+    <span class="kw">while</span> (lo &lt;= hi) {
+        <span class="kw">int</span> mid = (lo + hi) / <span class="num">2</span>;
+        <span class="kw">int</span> cmp = titles[mid].compareToIgnoreCase(query);
+        <span class="kw">if</span>      (cmp == <span class="num">0</span>) <span class="kw">return</span> mid;
+        <span class="kw">else if</span> (cmp &lt;  <span class="num">0</span>) lo = mid + <span class="num">1</span>;
+        <span class="kw">else</span>               hi = mid - <span class="num">1</span>;
+    }
+    <span class="kw">return</span> -<span class="num">1</span>; <span class="cm">// not found</span>
+}</pre>
+    </div>
+
+    <div class="card-grid" style="margin-top:1px">
+      <div class="card">
+        <h4>What I Learned</h4>
+        <ul>
+          <li>How parallel arrays work and why you have to keep them in sync</li>
+          <li>Writing a selection sort algorithm by hand</li>
+          <li>The difference between linear search and binary search</li>
+          <li>Reading and writing data to a file</li>
+          <li>How splitting up roles makes group projects go way better</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>If I Did It Again</h4>
+        <ul>
+          <li>Use a Book class instead of parallel arrays, it would be cleaner</li>
+          <li>Add a status for each book like "want to read" or "finished"</li>
+          <li>Let you export the list to a CSV</li>
+          <li>Allow more than 50 books</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume">
+    <h2>Resume: Edgar Segura</h2>
+    <div class="resume-grid">
+      <div class="rg">
+        <h3>Education</h3>
+        <div class="ri">
+          <div class="ri-title">High School, 10th Grade</div>
+          <div class="ri-sub">2024 - Present</div>
+          <p>Completed Computer Science 1. Taking IB Computer Science next year.</p>
+        </div>
+
+        <h3>Coursework</h3>
+        <div class="ri">
+          <div class="ri-title">Computer Science 1</div>
+          <div class="ri-sub">Current · Java · JGrasp</div>
+          <p>Covered OOP, data structures, algorithms, GUIs, and file I/O through hands-on projects.</p>
+        </div>
+        <div class="ri">
+          <div class="ri-title">IB Computer Science</div>
+          <div class="ri-sub">Upcoming</div>
+          <p>Looking forward to going deeper into theory and more complex programs.</p>
+        </div>
+
+        <h3>Activities</h3>
+        <div class="ri">
+          <div class="ri-title">School Band</div>
+          <div class="ri-sub">Ongoing</div>
+          <p>Playing in the school band, good for discipline and working with others.</p>
+        </div>
+        <div class="ri">
+          <div class="ri-title">Personal Game Projects</div>
+          <div class="ri-sub">Outside of school</div>
+          <p>Building small games in Java on my own time to keep learning outside of class.</p>
+        </div>
+      </div>
+
+      <div class="rg">
+        <h3>Projects</h3>
+        <div class="ri">
+          <div class="ri-title">Open World RPG</div>
+          <div class="ri-sub">Java · Swing · JGrasp · w/ Sergio</div>
+          <p>A desktop RPG with combat, leveling, crafting, mining, quests, and graphics across 5 different locations.</p>
+        </div>
+        <div class="ri">
+          <div class="ri-title">Book Collection Manager</div>
+          <div class="ri-sub">Java · Swing · File I/O · w/ partner</div>
+          <p>A library tracker with sorting, two types of search, and file save/load. Built with a partner.</p>
+        </div>
+        <div class="ri">
+          <div class="ri-title">Telescope Night Sky</div>
+          <div class="ri-sub">Java · JGrasp · Graphics</div>
+          <p>A graphics program that draws a night sky and lets the user pick the star color.</p>
+        </div>
+
+        <h3>Skills: Most Confident In</h3>
+        <div class="skills-wrap" style="margin-bottom:1rem">
+          <span class="skill hi">Java</span>
+          <span class="skill hi">OOP</span>
+          <span class="skill hi">Java Swing</span>
+          <span class="skill hi">Algorithms</span>
+        </div>
+        <h3 style="margin-bottom:.6rem">Also Used</h3>
+        <div class="skills-wrap">
+          <span class="skill">File I/O</span>
+          <span class="skill">Data Structures</span>
+          <span class="skill">Java2D Graphics</span>
+          <span class="skill">Debugging</span>
+          <span class="skill">JGrasp</span>
+          <span class="skill">Pair Programming</span>
+        </div>
+
+        <h3 style="margin-top:1.5rem">Looking Ahead</h3>
+        <div class="ri">
+          <div class="ri-title">Future Goals</div>
+          <div class="ri-sub">Long term</div>
+          <p>I want to work in software engineering eventually. My parents both work in tech and that's a big part of why I got into this. I'd definitely take another CS class. I already signed up for IB CS.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>Edgar Segura &nbsp;·&nbsp; Computer Science 1 &nbsp;·&nbsp; 10th Grade</p>
+</footer>
+
+</body>
+</html>
